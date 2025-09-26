@@ -23,14 +23,22 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isHydrated, setIsHydrated] = useState(false);
 
+  // This effect runs once on the client to load the cart from localStorage.
   useEffect(() => {
     const storedCart = localStorage.getItem('cart');
     if (storedCart) {
-      setCart(JSON.parse(storedCart));
+      try {
+        setCart(JSON.parse(storedCart));
+      } catch (e) {
+        console.error("Failed to parse cart from localStorage", e);
+        localStorage.removeItem('cart');
+      }
     }
     setIsHydrated(true);
   }, []);
 
+  // This effect saves the cart to localStorage whenever it changes,
+  // but only after the initial hydration is complete.
   useEffect(() => {
     if (isHydrated) {
       localStorage.setItem('cart', JSON.stringify(cart));
@@ -89,11 +97,14 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const clearCart = () => {
     setCart([]);
   };
+  
+  const contextValue = { cart, addToCart, removeFromCart, updateQuantity, clearCart };
 
+  // Render children immediately on the server and on the initial client render.
+  // The cart will be empty initially, matching the server.
+  // After hydration, the useEffect hooks will run to load and manage the cart.
   return (
-    <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart }}
-    >
+    <CartContext.Provider value={contextValue}>
       {children}
     </CartContext.Provider>
   );
