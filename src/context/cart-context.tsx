@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 import type { CartItem, Product } from '@/lib/types';
 
 type CartContextType = {
@@ -21,20 +21,34 @@ export const CartContext = createContext<CartContextType>({
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     const storedCart = localStorage.getItem('cart');
     if (storedCart) {
       setCart(JSON.parse(storedCart));
     }
+    setIsHydrated(true);
   }, []);
 
   useEffect(() => {
-    // We need to check if we are on the client side before using localStorage
-    if (typeof window !== 'undefined') {
-        localStorage.setItem('cart', JSON.stringify(cart));
+    if (isHydrated) {
+      localStorage.setItem('cart', JSON.stringify(cart));
     }
-  }, [cart]);
+  }, [cart, isHydrated]);
+  
+  const removeFromCart = useCallback((productId: string, size: string, color: string) => {
+    setCart((prevCart) =>
+      prevCart.filter(
+        (item) =>
+          !(
+            item.product.id === productId &&
+            item.size === size &&
+            item.color === color
+          )
+      )
+    );
+  }, []);
 
   const addToCart = (newItem: CartItem) => {
     setCart((prevCart) => {
@@ -55,20 +69,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
-  const removeFromCart = (productId: string, size: string, color: string) => {
-    setCart((prevCart) =>
-      prevCart.filter(
-        (item) =>
-          !(
-            item.product.id === productId &&
-            item.size === size &&
-            item.color === color
-          )
-      )
-    );
-  };
-
-  const updateQuantity = (productId: string, size: string, color: string, quantity: number) => {
+  const updateQuantity = useCallback((productId: string, size: string, color: string, quantity: number) => {
     if (quantity < 1) {
         removeFromCart(productId, size, color);
         return;
@@ -83,7 +84,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
           : item
       )
     );
-  };
+  }, [removeFromCart]);
   
   const clearCart = () => {
     setCart([]);
