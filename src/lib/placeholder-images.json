@@ -143,6 +143,78 @@
       "description": "Person paying with a credit card at a modern terminal.",
       "imageUrl": "https://images.unsplash.com/photo-1608286022625-bc07f7a21154?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXJkJTIwcGF5bWVudHxlbnwwfHx8fDE3NTg4OTUzNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "card payment"
+    },
+    {
+      "id": "product-windbreaker-1",
+      "description": "Man wearing a waterproof windbreaker jacket.",
+      "imageUrl": "https://images.unsplash.com/photo-1618335496417-38603403a58b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3aW5kYnJlYWtlcnxlbnwwfHx8fDE3NTg4OTU5MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "windbreaker jacket"
+    },
+    {
+      "id": "product-windbreaker-2",
+      "description": "Close up of a waterproof windbreaker jacket zipper.",
+      "imageUrl": "https://images.unsplash.com/photo-1581404245595-d22791338048?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxqYWNrZXQlMjB6aXBwZXJ8ZW58MHx8fHwxNzU4ODk1OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "jacket zipper"
+    },
+    {
+      "id": "product-jogger-1",
+      "description": "Man in stylish sports jogger pants.",
+      "imageUrl": "https://images.unsplash.com/photo-1613063688135-055745775de6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxqZW5zJTIwam9nZ2VyfGVufDB8fHx8MTc1ODg5NTkwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mens jogger"
+    },
+    {
+      "id": "product-jogger-2",
+      "description": "Fabric detail of sports jogger pants.",
+      "imageUrl": "https://images.unsplash.com/photo-1623690226343-7a6a9a35a646?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwYW50cyUyMHRleHR1cmV8ZW58MHx8fHwxNzU4ODk1OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pants texture"
+    },
+    {
+      "id": "product-hoodie-1",
+      "description": "Woman wearing a stylish croptop hoodie.",
+      "imageUrl": "https://images.unsplash.com/photo-1574979140344-93449345249a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGhvb2RpZXxlbnwwfHx8fDE3NTg4OTU5MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman hoodie"
+    },
+    {
+      "id": "product-hoodie-2",
+      "description": "Hood detail of a croptop hoodie.",
+      "imageUrl": "https://images.unsplash.com/photo-1634826388437-b715abf9d453?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxob29kaWUlMjBkZXRhaWx8ZW58MHx8fHwxNzU4ODk1OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hoodie detail"
+    },
+    {
+      "id": "product-gym-shoe-1",
+      "description": "Versatile gym shoe for women.",
+      "imageUrl": "https://images.unsplash.com/photo-1579361439243-814834b6a831?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGd5bSUyMHNob2V8ZW58MHx8fHwxNzU4ODk1OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gym shoe"
+    },
+    {
+      "id": "product-gym-shoe-2",
+      "description": "Woman tying laces on a gym shoe.",
+      "imageUrl": "https://images.unsplash.com/photo-1579361439243-814834b6a831?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGd5bSUyMHNob2V8ZW58MHx8fHwxNzU4ODk1OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shoe laces"
+    },
+    {
+      "id": "product-kids-dress-1",
+      "description": "Girl in a cute yellow sports dress.",
+      "imageUrl": "https://images.unsplash.com/photo-1594953982440-993a43564956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNXx8Z2lybCUyMGRyZXNzfGVufDB8fHx8MTc1ODg5NTkwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "girl dress"
+    },
+    {
+      "id": "product-kids-dress-2",
+      "description": "Fabric detail of a girls sports dress.",
+      "imageUrl": "https://images.unsplash.com/photo-1620799140417-1a06a6652a4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb3R0b24lMjB0ZXh0dXJlfGVufDB8fHx8MTc1ODg5NTkwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cotton texture"
+    },
+    {
+      "id": "product-kids-fleece-1",
+      "description": "Kid wearing a warm fleece jacket.",
+      "imageUrl": "https://images.unsplash.com/photo-1611299440321-456637e69882?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxraWQlMjBqYWNrZXR8ZW58MHx8fHwxNzU4ODk1OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kid jacket"
+    },
+    {
+      "id": "product-kids-fleece-2",
+      "description": "Close up of a fleece jacket texture.",
+      "imageUrl": "https://images.unsplash.com/photo-1628336762115-4a6962058334?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmZWx0JTIwdGV4dHVyZXxlbnwwfHx8fDE3NTg4OTU5MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "felt texture"
     }
   ]
 }
