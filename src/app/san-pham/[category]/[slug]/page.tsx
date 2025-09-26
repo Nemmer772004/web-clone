@@ -1,5 +1,5 @@
 'use client';
-import { useContext, useState } from 'react';
+import { useContext, useState, use } from 'react';
 import { products } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -20,16 +20,17 @@ import { CartContext } from '@/context/cart-context';
 import { useToast } from '@/hooks/use-toast';
 
 type ProductPageProps = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
 }
 
-export default function ProductPage({ params }: ProductPageProps) {
+export default function ProductPage({ params: paramsProp }: ProductPageProps) {
+  const params = use(paramsProp);
   const { addToCart } = useContext(CartContext);
   const { toast } = useToast();
   const product = products.find((p) => p.slug === params.slug);
