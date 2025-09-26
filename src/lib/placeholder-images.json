@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Athlete in motion, capturing the energy of sports.",
+      "imageUrl": "https://images.unsplash.com/photo-1727849027217-fa9acf71553d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhdGhsZXRlJTIwcnVubmluZ3xlbnwwfHx8fDE3NTg4Nzk0MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "athlete running"
+    },
+    {
+      "id": "hero-2",
+      "description": "Close-up on modern running shoes.",
+      "imageUrl": "https://images.unsplash.com/photo-1562183241-b937e95585b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxydW5uaW5nJTIwc2hvZXN8ZW58MHx8fHwxNzU4ODA3NDg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "running shoes"
+    },
+    {
+      "id": "hero-3",
+      "description": "Group of people doing yoga outdoors.",
+      "imageUrl": "https://images.unsplash.com/photo-1588286840104-8957b019727f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx5b2dhJTIwY2xhc3N8ZW58MHx8fHwxNzU4ODExNjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yoga class"
+    },
+    {
+      "id": "category-men",
+      "description": "Stylish sportswear for men.",
+      "imageUrl": "https://images.unsplash.com/photo-1758347101983-896dd32af302?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFsZSUyMGF0aGxldGV8ZW58MHx8fHwxNzU4ODE2MTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male athlete"
+    },
+    {
+      "id": "category-women",
+      "description": "Functional and fashionable activewear for women.",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1595559786009-a696d446ad4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmZW1hbGUlMjBhdGhsZXRlfGVufDB8fHx8MTc1ODg1NDUxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "female athlete"
+    },
+    {
+      "id": "category-kids",
+      "description": "Comfortable and durable sports clothing for kids.",
+      "imageUrl": "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxraWRzJTIwcGxheWluZ3xlbnwwfHx8fDE3NTg4NTY1ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids playing"
+    },
+    {
+      "id": "category-sale",
+      "description": "Special offers on a wide range of products.",
+      "imageUrl": "https://images.unsplash.com/photo-1607082350899-7e105aa886ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzaG9wcGluZyUyMHNhbGV8ZW58MHx8fHwxNzU4ODg3MjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shopping sale"
+    },
+    {
+      "id": "product-shoe-1",
+      "description": "Dynamic running shoe, side view.",
+      "imageUrl": "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxydW5uaW5nJTIwc2hvZXxlbnwwfHx8fDE3NTg4NTQwOTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "running shoe"
+    },
+    {
+      "id": "product-shoe-2",
+      "description": "Top view of a dynamic running shoe.",
+      "imageUrl": "https://images.unsplash.com/photo-1695748966450-3abe5c25b481?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzbmVha2VyJTIwdG9wfGVufDB8fHx8MTc1ODc5MTk5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sneaker top"
+    },
+    {
+      "id": "product-shirt-1",
+      "description": "Performance sports t-shirt.",
+      "imageUrl": "https://images.unsplash.com/photo-1516082669438-2d2bb5082626?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzcG9ydHMlMjB0LXNoaXJ0fGVufDB8fHx8MTc1ODg1Njg0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports t-shirt"
+    },
+    {
+      "id": "product-shirt-2",
+      "description": "Close-up of fabric on a performance t-shirt.",
+      "imageUrl": "https://images.unsplash.com/photo-1612538498613-35c5c8d675c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYWJyaWMlMjB0ZXh0dXJlfGVufDB8fHx8MTc1ODgyMjQyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fabric texture"
+    },
+    {
+      "id": "product-leggings-1",
+      "description": "Stretchy yoga leggings.",
+      "imageUrl": "https://images.unsplash.com/photo-1633707079221-63b0b83f9b87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx5b2dhJTIwcGFudHN8ZW58MHx8fHwxNzU4ODg3MjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yoga pants"
+    },
+    {
+      "id": "product-leggings-2",
+      "description": "Waistband detail of yoga leggings.",
+      "imageUrl": "https://images.unsplash.com/photo-1614440454356-5633f65ffe95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsZWdnaW5ncyUyMGRldGFpbHxlbnwwfHx8fDE3NTg4ODcyNTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leggings detail"
+    },
+    {
+      "id": "product-kids-sneaker-1",
+      "description": "Colorful kids sneaker.",
+      "imageUrl": "https://images.unsplash.com/photo-1507464098880-e367bc5d2c08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8a2lkcyUyMHNob2VzfGVufDB8fHx8MTc1ODg4NzI1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids shoes"
+    },
+    {
+      "id": "product-kids-sneaker-2",
+      "description": "Sole of a colorful kids sneaker.",
+      "imageUrl": "https://images.unsplash.com/photo-1724921195170-28681812c6e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzaG9lJTIwc29sZXxlbnwwfHx8fDE3NTg4ODcxMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shoe sole"
+    }
+  ]
 }
