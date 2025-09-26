@@ -1,5 +1,5 @@
 'use client';
-import { useContext, useState, use } from 'react';
+import { useContext, useState, use, useEffect } from 'react';
 import { products } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -36,21 +36,24 @@ export default function ProductPage({ params: paramsProp }: ProductPageProps) {
   const { toast } = useToast();
   const product = products.find((p) => p.slug === params.slug);
 
-  const [selectedSize, setSelectedSize] = useState<string | undefined>(undefined);
-  const [selectedColor, setSelectedColor] = useState<string | undefined>(undefined);
+  const [selectedSize, setSelectedSize] = useState<string | undefined>();
+  const [selectedColor, setSelectedColor] = useState<string | undefined>();
+
+  useEffect(() => {
+    if (product) {
+      if (!selectedSize && product.sizes.length > 0) {
+        setSelectedSize(product.sizes[0]);
+      }
+      if (!selectedColor && product.colors.length > 0) {
+        setSelectedColor(product.colors[0].name);
+      }
+    }
+  }, [product, selectedSize, selectedColor]);
 
   if (!product) {
     notFound();
   }
   
-  // Set default selections
-  if (!selectedSize && product.sizes.length > 0) {
-    setSelectedSize(product.sizes[0]);
-  }
-  if (!selectedColor && product.colors.length > 0) {
-    setSelectedColor(product.colors[0].name);
-  }
-
   const handleAddToCart = () => {
     if (!selectedSize || !selectedColor) {
       toast({
