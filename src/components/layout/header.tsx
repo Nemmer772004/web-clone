@@ -87,9 +87,11 @@ export function Header() {
             <Search className="h-6 w-6" />
             <span className="sr-only">Tìm kiếm</span>
           </Button>
-          <Button variant="ghost" size="icon">
-            <User className="h-6 w-6" />
-            <span className="sr-only">Tài khoản</span>
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/dang-ky">
+              <User className="h-6 w-6" />
+              <span className="sr-only">Tài khoản</span>
+            </Link>
           </Button>
           <Button variant="ghost" size="icon">
             <ShoppingBag className="h-6 w-6" />
