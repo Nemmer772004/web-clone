@@ -21,13 +21,10 @@ export const CartContext = createContext<CartContextType>({
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [isClient, setIsClient] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    // This effect runs once on the client to indicate it's safe to use browser-specific APIs.
-    setIsClient(true);
-    
-    // Load cart from localStorage only on the client.
+    setIsMounted(true);
     try {
       const storedCart = localStorage.getItem('cart');
       if (storedCart) {
@@ -40,12 +37,11 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    // Save cart to localStorage whenever it changes, but only on the client.
-    if (isClient) {
+    if (isMounted) {
       localStorage.setItem('cart', JSON.stringify(cart));
     }
-  }, [cart, isClient]);
-  
+  }, [cart, isMounted]);
+
   const removeFromCart = useCallback((productId: string, size: string, color: string) => {
     setCart((prevCart) =>
       prevCart.filter(
@@ -80,8 +76,8 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   const updateQuantity = useCallback((productId: string, size: string, color: string, quantity: number) => {
     if (quantity < 1) {
-        removeFromCart(productId, size, color);
-        return;
+      removeFromCart(productId, size, color);
+      return;
     }
 
     setCart((prevCart) =>
@@ -94,19 +90,15 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       )
     );
   }, [removeFromCart]);
-  
+
   const clearCart = () => {
     setCart([]);
   };
-  
-  const contextValue = { cart, addToCart, removeFromCart, updateQuantity, clearCart };
 
-  // On the server or before the client has mounted, we can render nothing or a loading state.
-  // Rendering the children only after the client has mounted and loaded the cart ensures no hydration mismatch.
-  if (!isClient) {
-    // You could return a loading skeleton here if you wanted.
-    // Returning null is safe and prevents hydration errors.
-    return null; 
+  const contextValue = { cart, addToCart, removeFromCart, updateQuantity, clearCart };
+  
+  if (!isMounted) {
+    return null;
   }
 
   return (
