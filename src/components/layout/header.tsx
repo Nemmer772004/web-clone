@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useContext } from 'react';
+import { useState, useContext, KeyboardEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { categories } from '@/lib/data';
@@ -13,9 +14,19 @@ import { CartContext } from '@/context/cart-context';
 export function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const { cart } = useContext(CartContext);
+  const router = useRouter();
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const handleSearch = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && searchQuery.trim() !== '') {
+      router.push(`/tim-kiem?q=${encodeURIComponent(searchQuery.trim())}`);
+      setIsSearchOpen(false);
+      setSearchQuery('');
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
@@ -78,7 +89,13 @@ export function Header() {
           <div className="absolute left-0 w-full px-4 sm:px-12 lg:px-24 bg-background h-16 flex items-center animate-in fade-in duration-300">
              <div className="relative w-full">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input placeholder="Tìm kiếm sản phẩm..." className="w-full pl-10" />
+              <Input
+                placeholder="Tìm kiếm sản phẩm..."
+                className="w-full pl-10"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleSearch}
+              />
             </div>
             <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)} className="ml-2">
               <X className="h-6 w-6" />
