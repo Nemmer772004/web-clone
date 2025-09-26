@@ -18,3 +18,10 @@ export type Product = {
   rating: number;
   reviewCount: number;
 };
+
+export type CartItem = {
+  product: Product;
+  size: string;
+  color: string;
+  quantity: number;
+};

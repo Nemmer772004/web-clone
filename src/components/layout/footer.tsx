@@ -7,10 +7,10 @@ const footerLinks = [
   {
     title: 'Hỗ trợ',
     links: [
-      { label: 'Chính sách đổi trả', href: '#' },
-      { label: 'Hướng dẫn mua hàng', href: '#' },
-      { label: 'Câu hỏi thường gặp (FAQ)', href: '#' },
-      { label: 'Liên hệ', href: '#' },
+      { label: 'Chính sách đổi trả', href: '/chinh-sach-doi-tra' },
+      { label: 'Hướng dẫn mua hàng', href: '/huong-dan-mua-hang' },
+      { label: 'Câu hỏi thường gặp (FAQ)', href: '/faq' },
+      { label: 'Liên hệ', href: '/lien-he' },
     ],
   },
   {

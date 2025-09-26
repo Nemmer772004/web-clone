@@ -1,3 +1,5 @@
+'use client';
+import { useContext, useState } from 'react';
 import { products } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -14,6 +16,8 @@ import {
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { CartContext } from '@/context/cart-context';
+import { useToast } from '@/hooks/use-toast';
 
 type ProductPageProps = {
   params: {
@@ -26,11 +30,45 @@ function formatPrice(price: number) {
 }
 
 export default function ProductPage({ params }: ProductPageProps) {
+  const { addToCart } = useContext(CartContext);
+  const { toast } = useToast();
   const product = products.find((p) => p.slug === params.slug);
+
+  const [selectedSize, setSelectedSize] = useState<string | undefined>(undefined);
+  const [selectedColor, setSelectedColor] = useState<string | undefined>(undefined);
 
   if (!product) {
     notFound();
   }
+  
+  // Set default selections
+  if (!selectedSize && product.sizes.length > 0) {
+    setSelectedSize(product.sizes[0]);
+  }
+  if (!selectedColor && product.colors.length > 0) {
+    setSelectedColor(product.colors[0].name);
+  }
+
+  const handleAddToCart = () => {
+    if (!selectedSize || !selectedColor) {
+      toast({
+        title: 'Vui lòng chọn tùy chọn',
+        description: 'Bạn cần chọn kích cỡ và màu sắc trước khi thêm vào giỏ hàng.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    addToCart({
+      product,
+      size: selectedSize,
+      color: selectedColor,
+      quantity: 1,
+    });
+    toast({
+      title: 'Đã thêm vào giỏ hàng',
+      description: `${product.name} đã được thêm vào giỏ hàng của bạn.`,
+    });
+  };
 
   const mainImage = findImage(product.imageIds[0]);
   const secondaryImage = findImage(product.imageIds[1]);
@@ -108,7 +146,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             <div className="grid grid-cols-2 gap-4">
                 <div>
                     <label htmlFor="size" className="text-sm font-medium text-foreground">Kích cỡ</label>
-                    <Select defaultValue={product.sizes[0]}>
+                    <Select value={selectedSize} onValueChange={setSelectedSize}>
                       <SelectTrigger id="size" className="mt-1">
                         <SelectValue placeholder="Chọn kích cỡ" />
                       </SelectTrigger>
@@ -119,7 +157,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                 </div>
                  <div>
                     <label htmlFor="color" className="text-sm font-medium text-foreground">Màu sắc</label>
-                     <Select defaultValue={product.colors[0].name}>
+                     <Select value={selectedColor} onValueChange={setSelectedColor}>
                       <SelectTrigger id="color" className="mt-1">
                         <SelectValue placeholder="Chọn màu" />
                       </SelectTrigger>
@@ -130,7 +168,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                 </div>
             </div>
 
-            <Button size="lg" className="w-full mt-4 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg">
+            <Button size="lg" className="w-full mt-4 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg" onClick={handleAddToCart}>
                 <ShoppingCart className="mr-2 h-5 w-5" /> Thêm vào giỏ hàng
             </Button>
           </div>

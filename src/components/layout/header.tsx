@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import Link from 'next/link';
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -8,10 +8,14 @@ import { categories } from '@/lib/data';
 import { Logo } from '@/components/logo';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Input } from '../ui/input';
+import { CartContext } from '@/context/cart-context';
 
 export function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { cart } = useContext(CartContext);
+
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
@@ -88,14 +92,21 @@ export function Header() {
             <span className="sr-only">Tìm kiếm</span>
           </Button>
           <Button variant="ghost" size="icon" asChild>
-            <Link href="/dang-ky">
+            <Link href="/dang-nhap">
               <User className="h-6 w-6" />
               <span className="sr-only">Tài khoản</span>
             </Link>
           </Button>
-          <Button variant="ghost" size="icon">
-            <ShoppingBag className="h-6 w-6" />
-            <span className="sr-only">Giỏ hàng</span>
+          <Button variant="ghost" size="icon" asChild className="relative">
+            <Link href="/gio-hang">
+              <ShoppingBag className="h-6 w-6" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">
+                  {totalItems}
+                </span>
+              )}
+              <span className="sr-only">Giỏ hàng</span>
+            </Link>
           </Button>
         </div>
       </div>

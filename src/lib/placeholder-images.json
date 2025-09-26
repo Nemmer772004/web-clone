@@ -89,6 +89,60 @@
       "description": "Sole of a colorful kids sneaker.",
       "imageUrl": "https://images.unsplash.com/photo-1724921195170-28681812c6e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzaG9lJTIwc29sZXxlbnwwfHx8fDE3NTg4ODcxMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "shoe sole"
+    },
+    {
+      "id": "product-shorts-men-1",
+      "description": "Man wearing 2-layer running shorts.",
+      "imageUrl": "https://images.unsplash.com/photo-1758665156048-0ed2bf32abf4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxydW5uaW5nJTIwc2hvcnRzfGVufDB8fHx8MTc1ODg3OTg2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "running shorts"
+    },
+    {
+      "id": "product-shorts-men-2",
+      "description": "Detail of 2-layer running shorts.",
+      "imageUrl": "https://images.unsplash.com/photo-1566392722006-b3ccec017bec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzaG9ydHMlMjBkZXRhaWx8ZW58MHx8fHwxNzU4ODk1MzcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shorts detail"
+    },
+    {
+      "id": "product-bra-1",
+      "description": "Woman wearing a high-support sports bra.",
+      "imageUrl": "https://images.unsplash.com/photo-1594730036615-a0f77497536f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcG9ydHMlMjBicmF8ZW58MHx8fHwxNzU4ODk0OTg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports bra"
+    },
+    {
+      "id": "product-bra-2",
+      "description": "Back detail of a cross-back sports bra.",
+      "imageUrl": "https://images.unsplash.com/photo-1573882920932-8ca69f942ac6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmElMjBkZXRhaWx8ZW58MHx8fHwxNzU4ODk1MzcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bra detail"
+    },
+    {
+      "id": "product-kids-set-1",
+      "description": "Boy wearing a cotton sports set.",
+      "imageUrl": "https://images.unsplash.com/photo-1604482858862-1db908a653e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxraWRzJTIwc3BvcnRzd2VhcnxlbnwwfHx8fDE3NTg4OTUzNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids sportswear"
+    },
+    {
+      "id": "product-kids-set-2",
+      "description": "Close up of a cotton sports set for boys.",
+      "imageUrl": "https://images.unsplash.com/photo-1632337950445-ba446cb0e26f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxraWRzJTIwY2xvdGhlc3xlbnwwfHx8fDE3NTg4OTUzNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids clothes"
+    },
+    {
+      "id": "product-skirt-1",
+      "description": "Woman playing tennis in a pleated skirt.",
+      "imageUrl": "https://images.unsplash.com/photo-1758304455816-acf8080bbfb2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZW5uaXMlMjBza2lydHxlbnwwfHx8fDE3NTg4OTUzNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tennis skirt"
+    },
+    {
+      "id": "product-skirt-2",
+      "description": "Detail of a pleated tennis skirt.",
+      "imageUrl": "https://images.unsplash.com/photo-1592815219931-df61b59195a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2tpcnQlMjBkZXRhaWx8ZW58MHx8fHwxNzU4ODk1MzcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "skirt detail"
+    },
+    {
+      "id": "checkout-hero",
+      "description": "Person paying with a credit card at a modern terminal.",
+      "imageUrl": "https://images.unsplash.com/photo-1608286022625-bc07f7a21154?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXJkJTIwcGF5bWVudHxlbnwwfHx8fDE3NTg4OTUzNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "card payment"
     }
   ]
 }
