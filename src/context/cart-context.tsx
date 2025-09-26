@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useState, useEffect, useCallback } from 'react';
-import type { CartItem, Product } from '@/lib/types';
+import type { CartItem } from '@/lib/types';
 
 type CartContextType = {
   cart: CartItem[];
@@ -21,29 +21,30 @@ export const CartContext = createContext<CartContextType>({
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
-  // This effect runs once on the client to load the cart from localStorage.
   useEffect(() => {
-    const storedCart = localStorage.getItem('cart');
-    if (storedCart) {
-      try {
+    // This effect runs once on the client to indicate it's safe to use browser-specific APIs.
+    setIsClient(true);
+    
+    // Load cart from localStorage only on the client.
+    try {
+      const storedCart = localStorage.getItem('cart');
+      if (storedCart) {
         setCart(JSON.parse(storedCart));
-      } catch (e) {
-        console.error("Failed to parse cart from localStorage", e);
-        localStorage.removeItem('cart');
       }
+    } catch (e) {
+      console.error("Failed to parse cart from localStorage", e);
+      localStorage.removeItem('cart');
     }
-    setIsHydrated(true);
   }, []);
 
-  // This effect saves the cart to localStorage whenever it changes,
-  // but only after the initial hydration is complete.
   useEffect(() => {
-    if (isHydrated) {
+    // Save cart to localStorage whenever it changes, but only on the client.
+    if (isClient) {
       localStorage.setItem('cart', JSON.stringify(cart));
     }
-  }, [cart, isHydrated]);
+  }, [cart, isClient]);
   
   const removeFromCart = useCallback((productId: string, size: string, color: string) => {
     setCart((prevCart) =>
@@ -100,9 +101,14 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   
   const contextValue = { cart, addToCart, removeFromCart, updateQuantity, clearCart };
 
-  // Render children immediately on the server and on the initial client render.
-  // The cart will be empty initially, matching the server.
-  // After hydration, the useEffect hooks will run to load and manage the cart.
+  // On the server or before the client has mounted, we can render nothing or a loading state.
+  // Rendering the children only after the client has mounted and loaded the cart ensures no hydration mismatch.
+  if (!isClient) {
+    // You could return a loading skeleton here if you wanted.
+    // Returning null is safe and prevents hydration errors.
+    return null; 
+  }
+
   return (
     <CartContext.Provider value={contextValue}>
       {children}
