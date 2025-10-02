@@ -1,9 +1,10 @@
 'use client';
+import { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Button } from '@/components/ui/button';
-import { findImage } from '@/lib/placeholder-images';
+import { usePlaceholderImages } from '@/hooks/use-placeholder-image';
 import Autoplay from "embla-carousel-autoplay";
 
 const heroSlides = [
@@ -31,6 +32,9 @@ const heroSlides = [
 ];
 
 export function HeroSection() {
+  const imageIds = useMemo(() => heroSlides.map((slide) => slide.imageId), []);
+  const imageMap = usePlaceholderImages(imageIds);
+
   return (
     <section className="w-full">
       <Carousel 
@@ -40,7 +44,7 @@ export function HeroSection() {
       >
         <CarouselContent>
           {heroSlides.map((slide, index) => {
-            const image = findImage(slide.imageId);
+            const image = imageMap.get(slide.imageId);
             return (
               <CarouselItem key={index}>
                 <div className="relative h-[60vh] md:h-[80vh] w-full">

@@ -1,16 +1,14 @@
-import { products } from '@/lib/data';
 import { ProductCard } from '@/components/product/product-card';
 import type { ProductCategory } from '@/lib/types';
+import { getSimilarProducts } from '@/lib/db/products';
 
 type SimilarProductsProps = {
   category: ProductCategory;
   currentProductId: string;
 };
 
-export function SimilarProducts({ category, currentProductId }: SimilarProductsProps) {
-  const similarProducts = products
-    .filter(p => p.category === category && p.id !== currentProductId)
-    .slice(0, 4);
+export async function SimilarProducts({ category, currentProductId }: SimilarProductsProps) {
+  const similarProducts = await getSimilarProducts(category, currentProductId);
 
   if (similarProducts.length === 0) {
     return null;

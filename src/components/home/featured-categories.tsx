@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { findImage } from '@/lib/placeholder-images';
+import { getPlaceholderImagesByIds } from '@/lib/db/placeholder-images';
 import { ArrowRight } from 'lucide-react';
 
 const categoryItems = [
@@ -9,7 +9,9 @@ const categoryItems = [
   { name: 'Trẻ em', slug: 'tre-em', imageId: 'category-kids' },
 ];
 
-export function FeaturedCategories() {
+export async function FeaturedCategories() {
+  const imageIds = categoryItems.map((category) => category.imageId);
+  const imageMap = await getPlaceholderImagesByIds(imageIds);
   return (
     <section className="py-12 sm:py-16 lg:py-20">
       <div className="text-center mb-10">
@@ -18,7 +20,7 @@ export function FeaturedCategories() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         {categoryItems.map((category) => {
-          const image = findImage(category.imageId);
+          const image = imageMap.get(category.imageId);
           return (
             <Link key={category.slug} href={`/san-pham/${category.slug}`} className="group relative block overflow-hidden rounded-lg shadow-lg">
               {image && (

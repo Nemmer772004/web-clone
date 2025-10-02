@@ -5,14 +5,13 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ShoppingCart } from 'lucide-react';
 import type { Product } from '@/lib/types';
-import { findImage } from '@/lib/placeholder-images';
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const image = findImage(product.imageIds[0]);
+  const image = product.images?.[0];
   const hasSale = product.salePrice && product.salePrice < product.price;
 
   return (

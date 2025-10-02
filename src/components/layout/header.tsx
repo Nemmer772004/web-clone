@@ -5,18 +5,29 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { categories } from '@/lib/data';
 import { Logo } from '@/components/logo';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Input } from '../ui/input';
 import { CartContext } from '@/context/cart-context';
+import type { ProductCategory } from '@/lib/types';
 
-export function Header() {
+type Category = {
+  name: string;
+  slug: ProductCategory;
+};
+
+type HeaderProps = {
+  categories: Category[];
+};
+
+export function Header({ categories }: HeaderProps) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { cart } = useContext(CartContext);
   const router = useRouter();
+
+  const navCategories = categories;
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -43,7 +54,7 @@ export function Header() {
               <div className="p-6">
                 <Logo />
                 <nav className="mt-8 flex flex-col gap-4">
-                  {categories.map((category) => (
+                  {navCategories.map((category) => (
                     <Link
                       key={category.slug}
                       href={`/san-pham/${category.slug}`}
@@ -68,7 +79,7 @@ export function Header() {
         </div>
 
         <nav className="hidden lg:flex items-center gap-6">
-          {categories.map((category) => (
+          {navCategories.map((category) => (
             <Link
               key={category.slug}
               href={`/san-pham/${category.slug}`}

@@ -1,10 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
+
 import { getPersonalizedProductRecommendations } from '@/ai/flows/personalized-product-recommendations';
-import { products } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { ProductCard } from '@/components/product/product-card';
 import { Skeleton } from '@/components/ui/skeleton';
+
+type ProductsResponse = {
+  products: Product[];
+};
 
 export function AiRecommendations() {
   const [recommendations, setRecommendations] = useState<Product[]>([]);
@@ -12,11 +16,17 @@ export function AiRecommendations() {
 
   useEffect(() => {
     async function fetchRecommendations() {
-      // Create mock data for the AI call
       const userProfile = "User has viewed 'Giày Chạy Bộ Năng Động' and 'Áo Thun Thể Thao Pro'. User has purchased 'Quần Legging Yoga Co Giãn'.";
-      const availableProducts = products.map(p => `${p.name}: ${p.description}`).join('\n');
-      
+
       try {
+        const response = await fetch('/api/products?limit=20');
+        if (!response.ok) {
+          throw new Error('Failed to load products');
+        }
+
+        const { products }: ProductsResponse = await response.json();
+        const availableProducts = products.map((p) => `${p.name}: ${p.description}`).join('\n');
+
         const result = await getPersonalizedProductRecommendations({
           userProfile,
           products: availableProducts,
@@ -25,7 +35,7 @@ export function AiRecommendations() {
         if (result && result.recommendations) {
           // Find the full product objects based on the recommended names
           const recommendedProducts = result.recommendations
-            .map(name => products.find(p => p.name === name))
+            .map((name) => products.find((p) => p.name === name))
             .filter((p): p is Product => p !== undefined);
           setRecommendations(recommendedProducts);
         }

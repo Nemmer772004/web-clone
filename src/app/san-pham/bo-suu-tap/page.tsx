@@ -1,12 +1,12 @@
-import { products } from '@/lib/data';
 import { ProductCard } from '@/components/product/product-card';
 import Image from 'next/image';
-import { findImage } from '@/lib/placeholder-images';
+import { getPlaceholderImagesByIds } from '@/lib/db/placeholder-images';
+import { listProducts } from '@/lib/db/products';
 
-export default function CollectionPage() {
-  // For this example, we'll feature all products in the collection.
-  const collectionProducts = products;
-  const collectionImage = findImage('hero-3');
+export default async function CollectionPage() {
+  const collectionProducts = await listProducts();
+  const placeholders = await getPlaceholderImagesByIds(['hero-3']);
+  const collectionImage = placeholders.get('hero-3');
 
   return (
     <div>
@@ -32,11 +32,15 @@ export default function CollectionPage() {
       </section>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
-          {collectionProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {collectionProducts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+            {collectionProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-muted-foreground">Chưa có sản phẩm nào trong bộ sưu tập.</p>
+        )}
       </div>
     </div>
   );

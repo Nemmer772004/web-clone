@@ -1,5 +1,7 @@
 import type { Product, ProductCategory } from './types';
 
+// Legacy in-memory data preserved for seeding the MongoDB database.
+
 export const categories: { name: string; slug: ProductCategory }[] = [
   { name: 'Nam', slug: 'nam' },
   { name: 'Nữ', slug: 'nu' },

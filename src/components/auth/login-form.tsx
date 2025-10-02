@@ -4,6 +4,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -27,6 +29,8 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 export function LoginForm() {
   const { toast } = useToast();
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -35,13 +39,44 @@ export function LoginForm() {
     },
   });
 
-  function onSubmit(data: LoginFormValues) {
-    console.log('Login data:', data);
-    toast({
-      title: 'Đăng nhập thành công!',
-      description: 'Chào mừng bạn quay trở lại.',
-    });
-    form.reset();
+  async function onSubmit(data: LoginFormValues) {
+    setLoading(true);
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        const message = result?.message ?? 'Đăng nhập thất bại.';
+        throw new Error(message);
+      }
+
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('activeStyle:user', JSON.stringify(result.user));
+      }
+
+      toast({
+        title: 'Đăng nhập thành công!',
+        description: `Chào mừng ${result.user?.fullName ?? 'bạn'} quay trở lại.`,
+      });
+
+      form.reset();
+      router.push('/');
+    } catch (error) {
+      toast({
+        title: 'Không thể đăng nhập',
+        description: (error as Error).message,
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -62,7 +97,7 @@ export function LoginForm() {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="email@example.com" {...field} />
+                    <Input type="email" placeholder="email@example.com" disabled={loading} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -75,7 +110,7 @@ export function LoginForm() {
                 <FormItem>
                   <FormLabel>Mật khẩu</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="********" {...field} />
+                    <Input type="password" placeholder="********" disabled={loading} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -86,8 +121,8 @@ export function LoginForm() {
                     Quên mật khẩu?
                 </Link>
             </div>
-            <Button type="submit" className="w-full">
-              Đăng Nhập
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? 'Đang xử lý...' : 'Đăng Nhập'}
             </Button>
           </form>
         </Form>

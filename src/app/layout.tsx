@@ -4,17 +4,20 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { CartProvider } from '@/context/cart-context';
+import { listCategories } from '@/lib/db/products';
 
 export const metadata: Metadata = {
   title: 'ActiveStyle Store',
   description: 'Modern, high-performance sportswear and accessories.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const navCategories = await listCategories();
+
   return (
     <html lang="vi" suppressHydrationWarning>
       <head>
@@ -26,7 +29,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <CartProvider>
           <div className="flex flex-col min-h-screen">
-            <Header />
+            <Header categories={navCategories} />
             <main className="flex-grow">{children}</main>
             <Footer />
           </div>

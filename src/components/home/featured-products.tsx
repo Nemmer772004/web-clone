@@ -1,9 +1,9 @@
-import { products } from '@/lib/data';
 import { ProductCard } from '@/components/product/product-card';
+import { getFeaturedProducts } from '@/lib/db/products';
 
-export function FeaturedProducts() {
-  const featured = products.filter(p => p.tags.includes('featured')).slice(0, 4);
-  
+export async function FeaturedProducts() {
+  const featured = await getFeaturedProducts(4);
+
   return (
     <section className="py-12 sm:py-16 lg:py-20">
       <div className="text-center mb-10">

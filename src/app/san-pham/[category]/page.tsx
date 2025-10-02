@@ -1,44 +1,29 @@
-import { products, categories } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/product/product-card';
 import type { ProductCategory } from '@/lib/types';
 import Image from 'next/image';
-import { findImage } from '@/lib/placeholder-images';
+import { getPlaceholderImagesByIds } from '@/lib/db/placeholder-images';
+import { getProductsByCategory, listCategories } from '@/lib/db/products';
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const categories = await listCategories();
   return categories.map((category) => ({
     category: category.slug,
   }));
 }
 
-function getCategoryData(slug: string) {
-  const category = categories.find((c) => c.slug === slug);
+export default async function CategoryPage({ params }: { params: { category: ProductCategory } }) {
+  const categories = await listCategories();
+  const category = categories.find((c) => c.slug === params.category);
+
   if (!category) {
-    return null;
-  }
-  const categoryProducts = products.filter((p) => {
-    if (slug === 'sale') {
-      return p.tags.includes('sale');
-    }
-    return p.category === slug;
-  });
-
-  return {
-    category,
-    products: categoryProducts,
-  };
-}
-
-export default function CategoryPage({ params }: { params: { category: ProductCategory } }) {
-  const categoryData = getCategoryData(params.category);
-
-  if (!categoryData) {
     notFound();
   }
 
-  const { category, products: categoryProducts } = categoryData;
+  const categoryProducts = await getProductsByCategory(params.category);
   const imageId = `category-${category.slug}`;
-  const categoryImage = findImage(imageId) || findImage('hero-2');
+  const placeholders = await getPlaceholderImagesByIds([imageId, 'hero-2']);
+  const categoryImage = placeholders.get(imageId) ?? placeholders.get('hero-2');
 
   return (
     <div>

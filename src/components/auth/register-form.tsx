@@ -4,6 +4,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -32,6 +34,8 @@ type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export function RegisterForm() {
   const { toast } = useToast();
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -42,13 +46,44 @@ export function RegisterForm() {
     },
   });
 
-  function onSubmit(data: RegisterFormValues) {
-    console.log('Registration data:', { fullName: data.fullName, email: data.email });
-    toast({
-      title: 'Đăng ký thành công!',
-      description: 'Chào mừng bạn đến với ActiveStyle Store.',
-    });
-    form.reset();
+  async function onSubmit(data: RegisterFormValues) {
+    setLoading(true);
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName: data.fullName,
+          email: data.email,
+          password: data.password,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        const message = result?.message ?? 'Đăng ký thất bại.';
+        throw new Error(message);
+      }
+
+      toast({
+        title: 'Đăng ký thành công!',
+        description: 'Bạn có thể đăng nhập để tiếp tục mua sắm.',
+      });
+
+      form.reset();
+      router.push('/dang-nhap');
+    } catch (error) {
+      toast({
+        title: 'Không thể đăng ký',
+        description: (error as Error).message,
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -69,7 +104,7 @@ export function RegisterForm() {
                 <FormItem>
                   <FormLabel>Họ và tên</FormLabel>
                   <FormControl>
-                    <Input placeholder="Nguyễn Văn A" {...field} />
+                    <Input placeholder="Nguyễn Văn A" disabled={loading} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -82,7 +117,7 @@ export function RegisterForm() {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="email@example.com" {...field} />
+                    <Input type="email" placeholder="email@example.com" disabled={loading} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -95,7 +130,7 @@ export function RegisterForm() {
                 <FormItem>
                   <FormLabel>Mật khẩu</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="********" {...field} />
+                    <Input type="password" placeholder="********" disabled={loading} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -108,14 +143,14 @@ export function RegisterForm() {
                 <FormItem>
                   <FormLabel>Xác nhận mật khẩu</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="********" {...field} />
+                    <Input type="password" placeholder="********" disabled={loading} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">
-              Đăng Ký
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? 'Đang xử lý...' : 'Đăng Ký'}
             </Button>
           </form>
         </Form>

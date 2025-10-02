@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { X, Plus, Minus, ShoppingCart } from 'lucide-react';
 
 import { CartContext } from '@/context/cart-context';
-import { findImage } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
@@ -45,7 +44,7 @@ export default function CartPage() {
       <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
         <div className="lg:col-span-2 space-y-4">
           {cart.map((item) => {
-            const image = findImage(item.product.imageIds[0]);
+            const image = item.product.images?.[0];
             const price = item.product.salePrice ?? item.product.price;
             return (
               <Card key={`${item.product.id}-${item.size}-${item.color}`} className="overflow-hidden">
